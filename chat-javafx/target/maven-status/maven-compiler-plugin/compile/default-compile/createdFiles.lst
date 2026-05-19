@@ -1,0 +1,11 @@
+com/chat/javafx/ChatApplication.class
+com/chat/javafx/ChatController.class
+rmi_chat/ChatServerInterface.class
+rmi_chat/ChatGUIClient$GUIClientCallback.class
+rmi_chat/ChatGUIClient.class
+rmi_chat/ChatServer.class
+rmi_chat/ChatClientInterface.class
+rmi_chat/ChatClientImpl.class
+com/chat/javafx/ChatClientImpl.class
+rmi_chat/ChatClient.class
+rmi_chat/ChatServerImpl.class

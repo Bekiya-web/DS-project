@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.chat.javafx.ChatController"
+      spacing="10" style="-fx-background-color: #1a1a2e;">
+    
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <!-- Login Box -->
+    <VBox fx:id="loginBox" spacing="15" alignment="CENTER" VBox.vgrow="ALWAYS"
+          style="-fx-background-color: #16213e; -fx-background-radius: 10;">
+        <padding>
+            <Insets top="40" right="40" bottom="40" left="40"/>
+        </padding>
+        
+        <Label text="💬 Chat Application" style="-fx-text-fill: white; -fx-font-size: 24px; -fx-font-weight: bold;"/>
+        
+        <Label text="Enter your username to join" style="-fx-text-fill: #a8b2d1; -fx-font-size: 14px;"/>
+        
+        <VBox spacing="10" maxWidth="300">
+            <TextField fx:id="usernameField" promptText="Username" 
+                      style="-fx-background-color: #0f3460; -fx-text-fill: white; -fx-prompt-text-fill: #a8b2d1; -fx-font-size: 14px; -fx-padding: 10;">
+                <font>
+                    <Font size="14"/>
+                </font>
+            </TextField>
+            
+            <Button fx:id="connectButton" text="Connect" onAction="#handleConnect" maxWidth="Infinity"
+                   style="-fx-background-color: #e94560; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 10; -fx-cursor: hand;">
+                <font>
+                    <Font size="14"/>
+                </font>
+            </Button>
+        </VBox>
+    </VBox>
+
+    <!-- Chat Box -->
+    <VBox fx:id="chatBox" spacing="10" VBox.vgrow="ALWAYS">
+        
+        <!-- Status Bar -->
+        <HBox style="-fx-background-color: #16213e; -fx-background-radius: 5; -fx-padding: 10;">
+            <Label fx:id="statusLabel" text="Connected" style="-fx-text-fill: #4ecca3; -fx-font-size: 12px; -fx-font-weight: bold;"/>
+        </HBox>
+        
+        <!-- Message Area -->
+        <TextArea fx:id="messageArea" editable="false" wrapText="true" VBox.vgrow="ALWAYS"
+                 style="-fx-control-inner-background: #0f3460; -fx-text-fill: white; -fx-font-family: 'Monospaced'; -fx-font-size: 13px;">
+            <font>
+                <Font name="Monospaced" size="13"/>
+            </font>
+        </TextArea>
+        
+        <!-- Input Area -->
+        <HBox spacing="10">
+            <TextField fx:id="messageField" promptText="Type a message..." HBox.hgrow="ALWAYS"
+                      style="-fx-background-color: #0f3460; -fx-text-fill: white; -fx-prompt-text-fill: #a8b2d1; -fx-font-size: 14px; -fx-padding: 10;">
+                <font>
+                    <Font size="14"/>
+                </font>
+            </TextField>
+            
+            <Button fx:id="sendButton" text="Send" onAction="#handleSendMessage"
+                   style="-fx-background-color: #e94560; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 10 20; -fx-cursor: hand;">
+                <font>
+                    <Font size="14"/>
+                </font>
+            </Button>
+        </HBox>
+    </VBox>
+</VBox>
